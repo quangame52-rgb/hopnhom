@@ -105,9 +105,9 @@ export default function Landing() {
           >
             <div className="absolute inset-0 bg-gradient-to-tr from-blue-100 to-indigo-50 rounded-3xl transform rotate-3 scale-105 -z-10"></div>
             <img 
-              src="https://drive.google.com/thumbnail?id=17FDlNPVy4a90cmfP_EqwsXP1JeNHOfvZ&sz=w1000" 
+              src="https://drive.google.com/thumbnail?id=1d6_0N3t9EneLDRgbry-ZJCkOqRN18tSm&sz=w1000" 
               alt="Team working on laptops" 
-              className="rounded-3xl shadow-2xl border border-white/50 object-cover aspect-[4/3]"
+              className="rounded-3xl shadow-2xl border border-white/50 w-full h-auto"
               referrerPolicy="no-referrer"
             />
             
