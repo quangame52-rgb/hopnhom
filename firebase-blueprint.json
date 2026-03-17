@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "Registration": {
+      "title": "Registration",
+      "description": "A user registration for the workshop",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the registrant"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the registrant"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number (Zalo) of the registrant"
+        },
+        "numberOfPeople": {
+          "type": "number",
+          "description": "Number of people attending"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "cancelled"],
+          "description": "Status of the registration"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the registration was created"
+        }
+      },
+      "required": ["name", "email", "phone", "numberOfPeople", "status", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the system (admin)",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "user"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/registrations/{registrationId}": {
+      "schema": {
+        "$ref": "#/entities/Registration"
+      },
+      "description": "Stores all workshop registrations"
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/User"
+      },
+      "description": "Stores user roles and permissions"
+    }
+  }
+}
